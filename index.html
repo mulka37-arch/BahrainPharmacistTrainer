@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Bahrain Pharmacy Drug Trainer
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+</head>
+
+<body>
+
+
+  <!-- ====================================== -->
+  <!-- HEADER -->
+  <!-- ====================================== -->
+
+  <header class="main-header">
+
+    <div class="header-content">
+
+      <h1>
+        💊 Bahrain Pharmacy Drug Trainer
+      </h1>
+
+      <p class="subtitle">
+
+        Smart Drug Learning App for Pharmacists
+
+      </p>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- ====================================== -->
+  <!-- TOP BUTTONS -->
+  <!-- ====================================== -->
+
+  <section class="top-buttons">
+
+    <button
+      id="allProductsBtn"
+      class="main-btn blue-btn"
+    >
+
+      📚 All Products
+
+    </button>
+
+
+
+    <button
+      id="weakProductsBtn"
+      class="main-btn orange-btn"
+    >
+
+      🔥 Weak Products
+
+    </button>
+
+
+
+    <button
+      id="testBankBtn"
+      class="main-btn green-btn"
+    >
+
+      🧠 Test Bank
+
+    </button>
+
+
+
+    <button
+      id="resetBtn"
+      class="main-btn purple-btn"
+    >
+
+      ♻️ Reset Progress
+
+    </button>
+
+  </section>
+
+
+
+
+  <!-- ====================================== -->
+  <!-- STATS -->
+  <!-- ====================================== -->
+
+  <section class="stats-grid">
+
+
+    <div class="stat-card">
+
+      <h3>Total Products</h3>
+
+      <p id="totalProducts">
+        0
+      </p>
+
+    </div>
+
+
+
+    <div class="stat-card mastered-card">
+
+      <h3>Mastered</h3>
+
+      <p id="masteredCount">
+        0
+      </p>
+
+    </div>
+
+
+
+    <div class="stat-card difficult-card">
+
+      <h3>Difficult</h3>
+
+      <p id="difficultCount">
+        0
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+
+
+  <!-- ====================================== -->
+  <!-- SEARCH + FILTER -->
+  <!-- ====================================== -->
+
+  <section class="search-filter-section">
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search brand, active substance, route, or form..."
+      >
+
+    </div>
+
+
+
+    <!-- FORM FILTER -->
+
+    <div class="filter-box">
+
+      <select id="formFilter">
+
+        <option value="all">
+
+          All Pharmaceutical Forms
+
+        </option>
+
+      </select>
+
+    </div>
+
+
+
+    <!-- SPEED -->
+
+    <div class="speed-box">
+
+      <label for="speedControl">
+
+        🔊 Speed
+
+      </label>
+
+      <select id="speedControl">
+
+        <option value="0.6">0.6x</option>
+
+        <option value="0.8">0.8x</option>
+
+        <option value="1" selected>1x</option>
+
+        <option value="1.2">1.2x</option>
+
+        <option value="1.5">1.5x</option>
+
+      </select>
+
+    </div>
+
+
+
+    <!-- AUDIO -->
+
+    <div class="audio-controls">
+
+      <button
+        id="playAllBtn"
+        class="audio-btn"
+      >
+
+        ▶️ Play All
+
+      </button>
+
+
+
+      <button
+        id="stopAudioBtn"
+        class="audio-btn stop-btn"
+      >
+
+        ⏹️ Stop
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+
+
+  <!-- ====================================== -->
+  <!-- PRODUCT GRID -->
+  <!-- ====================================== -->
+
+  <main>
+
+    <section
+      id="productContainer"
+      class="product-grid"
+    >
+
+      <!-- PRODUCTS GENERATED HERE -->
+
+    </section>
+
+  </main>
+
+
+
+
+
+
+  <!-- ====================================== -->
+  <!-- TEST SECTION -->
+  <!-- ====================================== -->
+
+  <section
+    id="testSection"
+    class="test-section hidden"
+  >
+
+    <div class="test-container">
+
+
+      <h2>
+        🧠 Smart Test Bank
+      </h2>
+
+
+      <p class="test-subtitle">
+
+        Learn Bahrain pharmacy products actively
+
+      </p>
+
+
+
+
+      <!-- TEST BUTTONS -->
+
+      <div class="test-type-buttons">
+
+
+        <button
+          class="test-btn"
+          onclick="startTest('brand-substance')"
+        >
+
+          Brand → Substance
+
+        </button>
+
+
+
+        <button
+          class="test-btn"
+          onclick="startTest('substance-brand')"
+        >
+
+          Substance → Brand
+
+        </button>
+
+
+
+        <button
+          class="test-btn"
+          onclick="startTest('brand-route')"
+        >
+
+          Brand → Route
+
+        </button>
+
+
+
+        <button
+          class="test-btn"
+          onclick="startTest('brand-form')"
+        >
+
+          Brand → Form
+
+        </button>
+
+      </div>
+
+
+
+
+
+      <!-- QUESTION -->
+
+      <div class="question-area">
+
+        <h3 id="questionBox">
+
+          Your question appears here
+
+        </h3>
+
+      </div>
+
+
+
+
+
+      <!-- OPTIONS -->
+
+      <div
+        id="optionsBox"
+        class="options-grid"
+      >
+
+      </div>
+
+
+
+
+
+      <!-- SCORE -->
+
+      <div class="score-section">
+
+        <p id="scoreBox">
+
+          Score: 0
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+
+
+
+  <!-- ====================================== -->
+  <!-- FOOTER -->
+  <!-- ====================================== -->
+
+  <footer class="main-footer">
+
+    <p>
+
+      💊 Bahrain Pharmacy Smart Learning System
+
+    </p>
+
+  </footer>
+
+
+
+
+  <!-- ====================================== -->
+  <!-- JS -->
+  <!-- ====================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
